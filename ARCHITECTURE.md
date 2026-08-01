@@ -1,8 +1,6 @@
 # Excalidraw architecture
 
-Excalidraw is a browser-first, local-first whiteboard. This repository contains
-the reusable editor and the `excalidraw.com` application; the collaboration and
-sharing backends are external services.
+Excalidraw is a browser-first, local-first whiteboard. This repository contains the reusable editor and the `excalidraw.com` application; the collaboration and sharing backends are external services.
 
 ```mermaid
 flowchart TB
@@ -95,20 +93,10 @@ flowchart LR
 
 ## Runtime flow
 
-1. `excalidraw-app/index.tsx` boots the React application, and the application
-   shell embeds the editor exported by `packages/excalidraw/index.tsx`.
-2. Editor actions update the element `Store`, `Scene`, and undo/redo history;
-   the renderer turns that state into the interactive canvas.
-3. Outside a collaboration session, scene state is saved to `localStorage` and
-   binary files to IndexedDB. Cross-tab synchronization detects newer browser
-   state.
-4. During collaboration, Socket.IO carries encrypted incremental updates while
-   Firebase stores encrypted scene snapshots and image files. Remote elements
-   are reconciled into the local scene.
-5. Read-only share links send compressed, encrypted scenes to the external JSON
-   API. The URL fragment retains the decryption material, so the backend does
-   not receive it.
+1. `excalidraw-app/index.tsx` boots the React application, and the application shell embeds the editor exported by `packages/excalidraw/index.tsx`.
+2. Editor actions update the element `Store`, `Scene`, and undo/redo history; the renderer turns that state into the interactive canvas.
+3. Outside a collaboration session, scene state is saved to `localStorage` and binary files to IndexedDB. Cross-tab synchronization detects newer browser state.
+4. During collaboration, Socket.IO carries encrypted incremental updates while Firebase stores encrypted scene snapshots and image files. Remote elements are reconciled into the local scene.
+5. Read-only share links send compressed, encrypted scenes to the external JSON API. The URL fragment retains the decryption material, so the backend does not receive it.
 
-The app has no in-repository application backend. Service locations are supplied
-through Vite environment variables; `.env.production` documents the production
-endpoints.
+The app has no in-repository application backend. Service locations are supplied through Vite environment variables; `.env.production` documents the production endpoints.
