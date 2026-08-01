@@ -26,7 +26,11 @@ const sidebars = {
     {
       type: "category",
       label: "Codebase",
-      items: ["codebase/json-schema", "codebase/frames"],
+      items: [
+        "codebase/architecture",
+        "codebase/json-schema",
+        "codebase/frames",
+      ],
     },
     {
       type: "category",

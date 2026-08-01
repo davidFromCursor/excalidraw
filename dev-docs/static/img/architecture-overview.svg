@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Excalidraw architecture overview</title>
+  <desc id="desc">Consumers use the Excalidraw library, which depends on element, math, and common packages. The app adds collaboration and persistence services.</desc>
+  <defs>
+    <style>
+      .label { font: 600 14px ui-sans-serif, system-ui, sans-serif; fill: #1b1b1f; }
+      .sub { font: 12px ui-sans-serif, system-ui, sans-serif; fill: #44474e; }
+      .group { font: 700 13px ui-sans-serif, system-ui, sans-serif; fill: #41484d; }
+      .box { stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="960" height="620" fill="#f8f9fa"/>
+
+  <!-- Consumers -->
+  <rect x="24" y="24" width="912" height="118" rx="12" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="40" y="48" class="group">CONSUMERS</text>
+  <rect x="48" y="64" width="260" height="56" rx="8" class="box" fill="#fff" stroke="#1a73e8"/>
+  <text x="178" y="88" text-anchor="middle" class="label">excalidraw-app</text>
+  <text x="178" y="106" text-anchor="middle" class="sub">excalidraw.com shell</text>
+  <rect x="350" y="64" width="260" height="56" rx="8" class="box" fill="#fff" stroke="#1a73e8"/>
+  <text x="480" y="88" text-anchor="middle" class="label">Host apps / examples</text>
+  <text x="480" y="106" text-anchor="middle" class="sub">Next.js, browser script</text>
+  <rect x="652" y="64" width="260" height="56" rx="8" class="box" fill="#fff" stroke="#1a73e8"/>
+  <text x="782" y="88" text-anchor="middle" class="label">dev-docs</text>
+  <text x="782" y="106" text-anchor="middle" class="sub">Docusaurus docs site</text>
+
+  <!-- Library -->
+  <rect x="24" y="168" width="912" height="118" rx="12" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/>
+  <text x="40" y="192" class="group">PUBLISHED LIBRARY</text>
+  <rect x="120" y="208" width="360" height="56" rx="8" class="box" fill="#fff" stroke="#188038"/>
+  <text x="300" y="232" text-anchor="middle" class="label">@excalidraw/excalidraw</text>
+  <text x="300" y="250" text-anchor="middle" class="sub">React editor · actions · renderer · history</text>
+  <rect x="520" y="208" width="300" height="56" rx="8" class="box" fill="#fff" stroke="#188038"/>
+  <text x="670" y="232" text-anchor="middle" class="label">@excalidraw/utils</text>
+  <text x="670" y="250" text-anchor="middle" class="sub">exportToSvg / exportToBlob</text>
+
+  <!-- Core -->
+  <rect x="24" y="312" width="912" height="118" rx="12" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="40" y="336" class="group">CORE PACKAGES</text>
+  <rect x="48" y="352" width="160" height="56" rx="8" class="box" fill="#fff" stroke="#f9ab00"/>
+  <text x="128" y="376" text-anchor="middle" class="label">element</text>
+  <text x="128" y="394" text-anchor="middle" class="sub">scene · model</text>
+  <rect x="228" y="352" width="160" height="56" rx="8" class="box" fill="#fff" stroke="#f9ab00"/>
+  <text x="308" y="376" text-anchor="middle" class="label">math</text>
+  <text x="308" y="394" text-anchor="middle" class="sub">geometry</text>
+  <rect x="408" y="352" width="160" height="56" rx="8" class="box" fill="#fff" stroke="#f9ab00"/>
+  <text x="488" y="376" text-anchor="middle" class="label">common</text>
+  <text x="488" y="394" text-anchor="middle" class="sub">shared utils</text>
+  <rect x="588" y="352" width="160" height="56" rx="8" class="box" fill="#fff" stroke="#f9ab00"/>
+  <text x="668" y="376" text-anchor="middle" class="label">fractional-indexing</text>
+  <text x="668" y="394" text-anchor="middle" class="sub">ordering keys</text>
+  <rect x="768" y="352" width="144" height="56" rx="8" class="box" fill="#fff" stroke="#f9ab00"/>
+  <text x="840" y="376" text-anchor="middle" class="label">laser-pointer</text>
+  <text x="840" y="394" text-anchor="middle" class="sub">trails</text>
+
+  <!-- Services -->
+  <rect x="24" y="456" width="912" height="140" rx="12" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+  <text x="40" y="480" class="group">APP SERVICES (excalidraw-app)</text>
+  <rect x="48" y="496" width="200" height="72" rx="8" class="box" fill="#fff" stroke="#d93025"/>
+  <text x="148" y="524" text-anchor="middle" class="label">excalidraw-room</text>
+  <text x="148" y="542" text-anchor="middle" class="sub">Socket.IO · E2E collab</text>
+  <rect x="268" y="496" width="200" height="72" rx="8" class="box" fill="#fff" stroke="#d93025"/>
+  <text x="368" y="524" text-anchor="middle" class="label">Firebase</text>
+  <text x="368" y="542" text-anchor="middle" class="sub">Firestore + Storage</text>
+  <rect x="488" y="496" width="200" height="72" rx="8" class="box" fill="#fff" stroke="#d93025"/>
+  <text x="588" y="524" text-anchor="middle" class="label">Backend V2</text>
+  <text x="588" y="542" text-anchor="middle" class="sub">shareable JSON links</text>
+  <rect x="708" y="496" width="204" height="72" rx="8" class="box" fill="#fff" stroke="#d93025"/>
+  <text x="810" y="524" text-anchor="middle" class="label">IndexedDB</text>
+  <text x="810" y="542" text-anchor="middle" class="sub">local drafts / files</text>
+
+  <!-- Arrows -->
+  <path d="M178 120 V168" stroke="#5f6368" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M480 120 V168" stroke="#5f6368" stroke-width="2" fill="none"/>
+  <path d="M782 120 V168" stroke="#5f6368" stroke-width="2" fill="none"/>
+  <path d="M300 264 V312" stroke="#5f6368" stroke-width="2" fill="none"/>
+  <path d="M178 286 V456" stroke="#5f6368" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#5f6368"/>
+    </marker>
+  </defs>
+</svg>

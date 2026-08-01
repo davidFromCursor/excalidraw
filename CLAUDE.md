@@ -26,6 +26,8 @@ yarn fix             # Auto-fix formatting and linting issues
 
 ## Architecture Notes
 
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for package layers, runtime/collab diagrams, and “where to change what”.
+
 ### Package System
 
 - Uses Yarn workspaces for monorepo management

@@ -1,0 +1,111 @@
+# Architecture
+
+Excalidraw is a Yarn workspaces monorepo. The editable whiteboard ships as a reusable React library (`@excalidraw/excalidraw`), while `excalidraw-app` wraps that library with hosting concerns such as collaboration, persistence, sharing, and analytics.
+
+For Mermaid source diagrams (package graph, runtime flow, collab sequence, build pipeline), see [`ARCHITECTURE.md`](https://github.com/excalidraw/excalidraw/blob/master/ARCHITECTURE.md) in the repository root.
+
+## Overview
+
+<img
+  src="/img/architecture-overview.svg"
+  alt="Excalidraw architecture: consumers, library, core packages, and app services"
+  width="100%"
+/>
+
+## Package layers
+
+Packages are built bottom-up (`common` → `math` / `fractional-indexing` / `laser-pointer` → `element` → `excalidraw`).
+
+| Package | Role |
+| --- | --- |
+| `@excalidraw/common` | Shared constants, utilities, events, colors, keys |
+| `@excalidraw/math` | Geometry primitives (points, curves, polygons, vectors) |
+| `@excalidraw/fractional-indexing` | Ordering keys for z-index / scene order |
+| `@excalidraw/laser-pointer` | Laser pointer trail math |
+| `@excalidraw/element` | Element model, scene store, mutations, collision, bounds |
+| `@excalidraw/excalidraw` | Full React editor: UI, actions, renderer, history, i18n |
+| `@excalidraw/utils` | Standalone export helpers (`exportToSvg`, `exportToBlob`, …) |
+| `excalidraw-app` | Product shell around the editor (not published to npm) |
+
+**Dependency direction:** `excalidraw-app` → `@excalidraw/excalidraw` → `@excalidraw/element` → (`@excalidraw/math`, `@excalidraw/common`, `@excalidraw/fractional-indexing`).
+
+## Runtime architecture (excalidraw.com)
+
+`excalidraw-app` owns product features that are intentionally outside the embeddable library:
+
+| Area | Location | Responsibility |
+| --- | --- | --- |
+| App shell | `excalidraw-app/App.tsx` | Bootstraps `<Excalidraw>`, theme, share, plus entry points |
+| Collaboration | `excalidraw-app/collab/` | `Collab` + `Portal`; Socket.IO to [excalidraw-room](https://github.com/excalidraw/excalidraw-room); client-side E2E encryption |
+| Persistence | `excalidraw-app/data/` | LocalData / IndexedDB, Firebase scene + files, Backend V2 share links |
+| Sharing UI | `excalidraw-app/share/` | Share dialog, QR codes |
+
+External services used by the app:
+
+- **excalidraw-room** — WebSocket relay for live collaboration
+- **Firebase** — Firestore room snapshots + Storage for binary files
+- **Backend V2** (`json.excalidraw.com`) — shareable encrypted scene links
+- **libraries.excalidraw.com** — public shape libraries
+- **Excalidraw+** — optional paid product entry points
+
+## Editor internals
+
+Inside `@excalidraw/excalidraw`, user input becomes **actions** that mutate the element/scene model; the **renderer** paints static and interactive canvases from that model. UI state lives in `AppState` and editor Jotai atoms.
+
+```
+Pointer / keyboard / UI
+        │
+        ▼
+ ActionManager  ──►  history (undo/redo)
+        │
+        ├──► AppState + Jotai
+        │
+        └──► @excalidraw/element (Scene / store)
+                    │
+                    ├──► renderer/staticScene
+                    └──► renderer/interactiveScene
+                              │
+                              ▼
+                     HTML Canvas / SVG export
+```
+
+### Notable editor modules
+
+- **`components/App.tsx`** — editor root; wires tools, canvases, and imperative API
+- **`actions/`** — discrete user commands (align, export, history, properties, …)
+- **`scene/` + `renderer/`** — scene normalization and canvas/SVG painting
+- **`data/`** — restore, reconcile, encode/encrypt, library, blob I/O
+- **`history.ts`** — undo/redo stack driven by element store increments
+- **`fonts/`, `wysiwyg/`, `mermaid.ts`** — text, inline editing, Mermaid import
+
+## Collaboration data flow
+
+1. Client A applies a local scene change.
+2. `Portal` encrypts the payload with the room key.
+3. Socket.IO broadcasts through **excalidraw-room**.
+4. Peer `Portal` instances decrypt and call `reconcileElements` into their scene.
+5. Images and durable room state sync via **Firebase**; offline drafts stay in **IndexedDB**.
+
+## Build and tooling
+
+| Concern | Tooling |
+| --- | --- |
+| App bundling | Vite (`excalidraw-app`) |
+| Package builds | esbuild (`scripts/buildPackage.js`, `buildBase.js`) |
+| Types | TypeScript / `tsc` |
+| Tests | Vitest + Testing Library |
+| Docs site | Docusaurus (`dev-docs`) |
+| Deploy | Vercel (`vercel.json`); Docker image for self-hosting |
+
+Package build order: `common` → `fractional-indexing` → `laser-pointer` → `math` → `element` → `excalidraw`.
+
+## Where to change what
+
+| Goal | Start here |
+| --- | --- |
+| Editor UX, tools, rendering | `packages/excalidraw/` |
+| Element behavior, hit-testing, ordering | `packages/element/` |
+| Geometry helpers | `packages/math/` |
+| Shared constants/utilities | `packages/common/` |
+| Live collab, Firebase, sharing UI | `excalidraw-app/` |
+| npm embed docs / integration | `dev-docs/` and `examples/` |
