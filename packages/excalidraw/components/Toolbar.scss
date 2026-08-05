@@ -23,6 +23,14 @@
     }
   }
 
+  // scoped to the floating toolbar — the mobile bottom bar reuses `.App-toolbar`
+  // but spans the full viewport width, where a pill shape doesn't apply
+  .App-toolbar-container > .App-toolbar {
+    border-radius: 9999px;
+    // keeps the outermost tool buttons clear of the pill's curve
+    padding-inline: 0.5rem;
+  }
+
   .App-toolbar__extra-tools-trigger {
     box-shadow: none;
     border: 0;
