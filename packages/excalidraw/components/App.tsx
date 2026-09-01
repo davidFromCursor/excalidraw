@@ -384,7 +384,11 @@ import {
   SVGStringToFile,
 } from "../data/blob";
 
-import { fileOpen } from "../data/filesystem";
+import {
+  fileOpen,
+  getFileFromHandle,
+  isFilesystemPermissionError,
+} from "../data/filesystem";
 import {
   showHyperlinkTooltip,
   hideHyperlinkToolip,
@@ -3437,11 +3441,17 @@ class App extends React.Component<AppProps, AppState> {
             return;
           }
           const fileHandle = launchParams.files[0];
-          const blob: Blob = await fileHandle.getFile();
-          this.loadFileToCanvas(
-            new File([blob], blob.name || "", { type: blob.type }),
-            fileHandle,
-          );
+          try {
+            const file = await getFileFromHandle(fileHandle);
+            this.loadFileToCanvas(file, fileHandle);
+          } catch (error: any) {
+            console.error(error);
+            this.setState({
+              errorMessage: isFilesystemPermissionError(error)
+                ? "Couldn't open the file. Your browser blocked access to the local file system. Try File → Open instead."
+                : error.message,
+            });
+          }
         },
       );
     }
